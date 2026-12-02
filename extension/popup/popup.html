@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Present4U settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../icons/icon48.png" alt=""><div><h1>Present4U</h1><p id="status" class="muted">Checking this tab…</p></div></div>
+    <div class="transport" id="transport">
+      <button data-cmd="prev" title="Previous slide">⏮</button>
+      <button data-cmd="toggle-narration" id="powerBtn" class="primary" title="Start / stop narration">▶ Start</button>
+      <button data-cmd="pause-resume" id="pauseBtn" title="Pause / resume">⏸</button>
+      <button data-cmd="next" title="Next slide">⏭</button>
+      <button data-cmd="read-current" title="Read this slide now">🗣</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="engine-section">
+      <h2>Voice engine</h2>
+      <div class="field">
+        <label for="engine">Engine</label>
+        <select id="engine" data-set="engine">
+          <option value="browser">Chrome voices</option>
+          <option value="kokoro">Kokoro-82M (local, natural)</option>
+        </select>
+      </div>
+      <p class="hint" id="kokoro-summary"></p>
+      <div class="deck" id="deck-box" hidden>
+        <p class="hint" id="speed-hint" hidden></p>
+        <button id="pregen" class="small">Generate audio for this deck</button>
+        <span class="hint" id="deck-status"></span>
+      </div>
+      <button id="manage-kokoro" class="link">Manage Kokoro languages &amp; voices…</button>
+    </section>
+
+    <section>
+      <h2>Voice &amp; language</h2>
+      <div class="field">
+        <label for="language">Language</label>
+        <select id="language" data-set="language"></select>
+      </div>
+      <p class="hint">Auto-detect picks the language of each slide's notes. A slide can set it explicitly with <code>data-ap-lang="ja-JP"</code>.</p>
+      <div class="field">
+        <label for="voiceLang">Voice for</label>
+        <select id="voiceLang"></select>
+      </div>
+      <div class="field">
+        <label for="voice">Voice</label>
+        <select id="voice"></select>
+        <button id="testVoice" class="small" title="Play a sample">Test</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Delivery</h2>
+      <div class="field">
+        <label for="tonePreset">Tone</label>
+        <select id="tonePreset" data-set="tonePreset">
+          <option value="calm">Calm</option>
+          <option value="neutral">Neutral</option>
+          <option value="energetic">Energetic</option>
+          <option value="deep">Deep</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+      <div class="field"><label for="rate">Speed</label><input id="rate" type="range" data-set="rate" min="0.5" max="2" step="0.05"><output data-for="rate"></output></div>
+      <div class="field"><label for="pitch">Pitch</label><input id="pitch" type="range" data-set="pitch" min="0" max="2" step="0.05"><output data-for="pitch"></output></div>
+      <div class="field"><label for="volume">Volume</label><input id="volume" type="range" data-set="volume" min="0" max="1" step="0.05"><output data-for="volume"></output></div>
+    </section>
+
+    <section>
+      <h2>Slide flow</h2>
+      <label class="check"><input type="checkbox" data-set="autoAdvance"> Move to the next slide when the notes finish</label>
+      <div class="field"><label for="pauseBetweenSlides">Pause</label><input id="pauseBetweenSlides" type="range" data-set="pauseBetweenSlides" min="0" max="10" step="0.5"><output data-for="pauseBetweenSlides"></output></div>
+      <div class="field"><label for="emptySlideDwell">No notes</label><input id="emptySlideDwell" type="range" data-set="emptySlideDwell" min="0" max="20" step="0.5"><output data-for="emptySlideDwell"></output></div>
+      <div class="field">
+        <label for="fragments">Fragments</label>
+        <select id="fragments" data-set="fragments">
+          <option value="after">Step through them after the notes</option>
+          <option value="before">Show them all before reading</option>
+        </select>
+      </div>
+      <div class="field"><label for="fragmentDelay">Step gap</label><input id="fragmentDelay" type="range" data-set="fragmentDelay" min="0" max="5" step="0.1"><output data-for="fragmentDelay"></output></div>
+      <label class="check"><input type="checkbox" data-set="loop"> Loop back to the first slide at the end</label>
+      <p class="hint">Navigating by hand while narration is on reads the slide you land on. With auto-advance off, the presenter waits for you.</p>
+    </section>
+
+    <section>
+      <h2>On-page display</h2>
+      <label class="check"><input type="checkbox" data-set="showPanel"> Show the floating control panel</label>
+      <label class="check"><input type="checkbox" data-set="showCaptions"> Show captions while reading</label>
+      <div class="field">
+        <label for="panelPosition">Panel</label>
+        <select id="panelPosition" data-set="panelPosition">
+          <option value="bottom-left">Bottom left</option>
+          <option value="bottom-right">Bottom right</option>
+          <option value="top-right">Top right</option>
+          <option value="top-left">Top left</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <h2>Shortcuts</h2>
+      <ul class="keys" id="keys"></ul>
+      <button id="shortcuts" class="link">Change shortcuts…</button>
+    </section>
+  </main>
+
+  <footer>
+    <button id="reset" class="link">Reset to defaults</button>
+  </footer>
+
+  <script src="../content/core/settings.js"></script>
+  <script src="../content/core/lang.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

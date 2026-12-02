@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Present4U demo deck</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
+  <style>.reveal .small { font-size: 0.6em; color: #666; }</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <section>
+      <h2>Present4U</h2>
+      <p>An auto-presenter for reveal.js</p>
+      <p class="small">Press ▶ in the floating panel (bottom left) to start.</p>
+      <aside class="notes">
+        Welcome to the Present4U demo. I am reading this slide's speaker notes out loud.
+        When I finish, I will pause for a moment and move to the next slide on my own.
+      </aside>
+    </section>
+
+    <section>
+      <h2>Fragments</h2>
+      <ul>
+        <li class="fragment">Speed, pitch and tone are adjustable</li>
+        <li class="fragment">Pause between slides is adjustable</li>
+        <li class="fragment">Auto-advance can be switched off</li>
+      </ul>
+      <aside class="notes">
+        <p>This slide has three fragments.</p>
+        <p>By default I read the notes first, then reveal each bullet with a short gap before moving on.
+        You can switch to revealing every fragment before I start reading.</p>
+      </aside>
+    </section>
+
+    <section>
+      <section>
+        <h2>Vertical stack</h2>
+        <p>Press ↓ to go down</p>
+        <aside class="notes">This is the top of a vertical stack. I will go down into it before moving right.</aside>
+      </section>
+      <section data-notes="This slide uses a data-notes attribute instead of an aside, and it asks for a faster speaking rate with data-ap-rate." data-ap-rate="1.3">
+        <h3>Nested slide</h3>
+        <p class="small">data-notes + data-ap-rate="1.3"</p>
+      </section>
+    </section>
+
+    <section>
+      <h2>中文</h2>
+      <p class="small">Language is auto-detected</p>
+      <aside class="notes">
+        这一页的演讲者备注是中文。自动检测语言后，插件会切换到中文语音来朗读。读完之后会自动翻到下一页。
+      </aside>
+    </section>
+
+    <section>
+      <h2>Español</h2>
+      <p class="small">&lt;aside class="notes" lang="es-ES"&gt;</p>
+      <aside class="notes" lang="es-ES">
+        Esta diapositiva tiene notas en español. El idioma se indica con el atributo lang de las notas, así que no hace falta detectarlo.
+      </aside>
+    </section>
+
+    <section data-ap-lang="ja-JP">
+      <h2>日本語</h2>
+      <p class="small">data-ap-lang="ja-JP"</p>
+      <aside class="notes">このスライドのノートは日本語です。スライドの属性で言語を指定しています。</aside>
+    </section>
+
+    <section data-ap-pause="3">
+      <h2>Pauses</h2>
+      <p class="small">[pause 2] inside notes · data-ap-pause="3"</p>
+      <aside class="notes">
+        You can put a pause directive inside your notes. [pause 2] That was a two second pause.
+        This slide also waits three seconds before moving on, instead of the global setting.
+      </aside>
+    </section>
+
+    <section>
+      <h2>No notes here</h2>
+      <p class="small">Shown for the "no notes" time, then skipped past</p>
+    </section>
+
+    <section data-ap-skip>
+      <h2>Skipped</h2>
+      <p class="small">data-ap-skip: not read aloud, the presenter moves straight on</p>
+      <aside class="notes">You should never hear this sentence.</aside>
+    </section>
+
+    <section>
+      <h2>The end</h2>
+      <aside class="notes">That's the end of the demo. Turn off auto-advance and use the arrow keys to have each slide read as you arrive on it.</aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({ hash: true, plugins: [RevealNotes] });
+</script>
+</body>
+</html>

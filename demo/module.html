@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Present4U demo (ES module, no global Reveal)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css">
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section>
+      <h2>Compat mode</h2>
+      <p>This deck imports reveal.js as an ES module, so <code>window.Reveal</code> does not exist.</p>
+      <aside class="notes">This deck has no global Reveal object. Present4U falls back to reading the page and pressing keys for you.</aside>
+    </section>
+    <section>
+      <h2>Fragments</h2>
+      <p class="fragment">One</p>
+      <p class="fragment">Two</p>
+      <aside class="notes">Fragments work in compatibility mode too.</aside>
+    </section>
+    <section>
+      <section><h2>Down</h2><aside class="notes">A vertical stack, top slide.</aside></section>
+      <section><h2>Below</h2><aside class="notes">And the slide below it.</aside></section>
+    </section>
+    <section>
+      <h2>Français</h2>
+      <aside class="notes">Cette diapositive est en français, détectée automatiquement. C'est la fin.</aside>
+    </section>
+  </div>
+</div>
+<script type="module">
+  import Reveal from 'https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.esm.js';
+  const deck = new Reveal();
+  deck.initialize({ hash: true });
+</script>
+</body>
+</html>

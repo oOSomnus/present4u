@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Present4U settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="">
+    <div>
+      <h1>Present4U settings</h1>
+      <p class="muted" id="summary">Loading…</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="engine-section">
+      <h2>Voice engine</h2>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="engine" value="browser">
+          <span><strong>Chrome voices</strong><br><span class="muted">Built in, instant, every language Chrome supports.</span></span></label>
+        <label class="choice"><input type="radio" name="engine" value="kokoro">
+          <span><strong>Kokoro-82M (local)</strong><br><span class="muted">Natural neural voices that run on your computer. Nothing is sent online.</span></span></label>
+      </div>
+      <p class="hint">With Kokoro selected, slides in a language you have installed below are read by Kokoro; every other language uses the Chrome voice.</p>
+    </section>
+
+    <section>
+      <h2>Kokoro model <span class="badge" id="model-badge"></span></h2>
+      <p class="muted">Downloaded once and shared by all languages.</p>
+      <div class="model-grid" id="models"></div>
+      <div class="field">
+        <label for="device">Run on</label>
+        <select id="device">
+          <option value="auto">Automatic (GPU if available)</option>
+          <option value="webgpu">GPU (WebGPU)</option>
+          <option value="wasm">CPU (WebAssembly)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="threads">CPU threads</label>
+        <select id="threads"></select>
+      </div>
+      <p class="hint" id="gpu-info"></p>
+      <p class="hint">The GPU is used only with the High quality model. The Standard model always runs on the CPU, because it produces garbled speech on WebGPU.</p>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p class="muted">Pick the languages and voices you need. Only those are downloaded (about 0.5 MB per voice).</p>
+      <div id="langs" class="lang-list"></div>
+    </section>
+
+    <section>
+      <h2>Audio cache</h2>
+      <p class="muted">Generated speech is stored so each sentence is synthesized only once. Changing the speed never regenerates audio.</p>
+      <div class="cache-stats" id="cache-stats"></div>
+      <div class="field">
+        <label for="cacheMax">Size limit</label>
+        <input id="cacheMax" type="range" min="50" max="5000" step="50">
+        <output id="cacheMaxOut"></output>
+      </div>
+      <label class="check"><input type="checkbox" id="prefetchNext"> Prepare the next slide's audio in the background</label>
+      <div class="row-buttons"><button id="clear-cache" class="secondary">Clear audio cache</button></div>
+      <h3>Deck audio files</h3>
+      <p class="muted">"Generate audio for this deck" (toolbar popup) saves each finished deck as one <code>.p4uaudio</code> file in this folder. Import a file to play that deck again without generating.</p>
+      <p id="folder-info" class="muted"></p>
+      <div class="row-buttons">
+        <button id="choose-folder" class="secondary">Choose folder…</button>
+        <button id="import-audio" class="secondary">Import audio file…</button>
+      </div>
+      <p id="import-result" class="muted" hidden></p>
+    </section>
+
+    <section>
+      <h2>Narration</h2>
+      <p class="muted">Speed, tone, pauses and slide flow (same as the toolbar popup).</p>
+      <iframe id="narration" src="../popup/popup.html?embedded=1" title="Narration settings"></iframe>
+    </section>
+  </main>
+
+  <div id="progress" class="progress-bar" hidden>
+    <div class="progress-text" id="progress-text"></div>
+    <div class="track"><div class="fill" id="progress-fill"></div></div>
+    <button id="cancel-download" class="secondary small">Cancel</button>
+  </div>
+
+  <script src="../content/core/settings.js"></script>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

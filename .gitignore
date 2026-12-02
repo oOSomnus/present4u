@@ -1,0 +1,5 @@
+/node_modules/
+/extension/vendor/
+__pycache__/
+*.pyc
+*.p4uaudio

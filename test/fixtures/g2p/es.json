@@ -1,0 +1,26 @@
+[
+ {
+  "text": "Esta diapositiva tiene notas en español.",
+  "phonemes": "ˈesta ðjˌapositˈiβa tjˈene nˈotas en ˌespaɲˈol."
+ },
+ {
+  "text": "El idioma se indica con el atributo lang de las notas, así que no hace falta detectarlo.",
+  "phonemes": "el iðjˈoma se indˈika kon el ˌatɾiβˈuto lˈaŋ de las nˈotas, asˈi ke nˈo ˈaθe fˈalta ðˌetektˈaɾlo."
+ },
+ {
+  "text": "Bienvenidos a la presentación de hoy.",
+  "phonemes": "bjˌembenˈiðos a la pɾˌesentaθjˈon de ˈoɪ."
+ },
+ {
+  "text": "Nuestros ingresos crecieron un veinte por ciento.",
+  "phonemes": "nwˌestɾos iŋɡɾˈesos kɾeθjˈeɾon ˈum bˈAnte poɾ θjˈɛnto."
+ },
+ {
+  "text": "¿Tienen alguna pregunta?",
+  "phonemes": "¿tjˈenen alɣˈuna pɾeɣˈunta?"
+ },
+ {
+  "text": "Gracias por su atención.",
+  "phonemes": "ɡɾˈaθjas poɾ su ˌatenθjˈon."
+ }
+]

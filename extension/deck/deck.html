@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deck audio – Present4U</title>
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../icons/icon48.png" alt=""><div><h1 id="deck-title">Deck audio</h1><p id="deck-sub" class="muted">Loading…</p></div></div>
+  </header>
+
+  <main>
+    <p id="error" class="notice error" hidden></p>
+
+    <!-- Before generating: what's needed -->
+    <section id="plan" hidden>
+      <div class="stats" id="plan-stats"></div>
+      <p class="hint" id="plan-estimate"></p>
+      <p class="notice warn" id="plan-warn" hidden></p>
+      <div class="row" id="restore-row" hidden>
+        <button id="restore" class="secondary"></button>
+      </div>
+      <div class="row">
+        <button id="start" class="primary"></button>
+      </div>
+    </section>
+
+    <!-- During / after generating -->
+    <section id="job" hidden>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="job-line"><strong id="job-count"></strong><span id="job-rate" class="muted"></span></div>
+      <p class="current" id="current" hidden><span class="muted" id="current-slide"></span> <span id="current-text"></span></p>
+      <div class="row" id="job-actions">
+        <button id="cancel" class="secondary">Stop</button>
+        <button id="resume" class="secondary" hidden>Continue generating</button>
+      </div>
+      <ol class="slides" id="slides"></ol>
+    </section>
+
+    <!-- Saving / importing -->
+    <section id="file">
+      <h2>Audio file</h2>
+      <p class="hint" id="file-status">Finished audio is saved as one <code>.p4uaudio</code> file that you can import back, so the deck plays without generating again.</p>
+      <div class="row">
+        <button id="save" class="secondary" hidden></button>
+        <button id="folder" class="link"></button>
+        <button id="import" class="link">Import audio file…</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="deck.js"></script>
+</body>
+</html>
